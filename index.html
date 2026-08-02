@@ -190,6 +190,33 @@
   .proj-card p{ margin:0; color:var(--muted); font-size:14px; }
   .proj-loc{ color:var(--muted-2); font-size:12.5px; margin-left:6px; }
 
+  .subhead{
+    font-family:'JetBrains Mono', monospace; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.08em; color:var(--muted-2); font-weight:500; margin:0 0 16px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .subhead::after{ content:''; flex:1; height:1px; background:var(--border); }
+
+  .feature-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:16px; margin-bottom:44px; }
+  .feature-card{
+    border:1px solid var(--border); background:var(--surface); border-radius:var(--radius);
+    padding:24px; display:flex; flex-direction:column; transition:border-color .2s, transform .2s;
+  }
+  .feature-card:hover{ border-color:var(--blue); transform:translateY(-2px); }
+  .feature-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; }
+  .feature-title{ font-family:'Space Grotesk', sans-serif; font-size:18.5px; font-weight:600; margin:0; }
+  .feature-org{ font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--muted-2); white-space:nowrap; margin-top:3px; }
+  .feature-desc{ color:var(--muted); font-size:14px; margin:12px 0 16px; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; }
+  .tag{
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; background:var(--surface-2);
+    border:1px solid var(--border); color:var(--muted); padding:4px 8px; border-radius:5px;
+  }
+  .stat-row{ display:flex; gap:26px; flex-wrap:wrap; padding-top:14px; border-top:1px solid var(--border); margin-top:auto; }
+  .stat{ display:flex; flex-direction:column; gap:3px; }
+  .stat-num{ font-family:'JetBrains Mono', monospace; font-weight:600; font-size:18px; color:var(--green); }
+  .stat-label{ font-size:10.5px; color:var(--muted-2); text-transform:uppercase; letter-spacing:0.04em; }
+
   /* CONTACT */
   .contact-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:32px; }
   form{ display:flex; flex-direction:column; gap:14px; }
@@ -391,18 +418,118 @@
       <span class="path">/projects</span>
       <span class="badge-status show" style="margin-left:auto;"><span class="code">200 OK</span></span>
     </div>
-    <p class="sec-desc reveal">Independent collaborations alongside full-time work.</p>
+    <p class="sec-desc reveal">Selected systems shipped across healthcare, betting, and travel platforms.</p>
 
+    <div class="subhead reveal">Featured Projects</div>
+    <div class="feature-grid reveal">
+
+      <div class="feature-card">
+        <div class="feature-head">
+          <h4 class="feature-title">Provider Verification Platform</h4>
+          <span class="feature-org">Verisys Global · 2025–Present</span>
+        </div>
+        <p class="feature-desc">Full-stack ownership of curation, reporting, and data-quality tooling on the Profile Data Team's healthcare provider verification platform — from PostgreSQL to the React UI.</p>
+        <div class="tag-row">
+          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Zustand</span>
+          <span class="tag">.NET / C#</span><span class="tag">PostgreSQL</span><span class="tag">Microservices</span><span class="tag">AWS S3</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-num">28</span><span class="stat-label">test curation suite</span></div>
+          <div class="stat"><span class="stat-num">3,143</span><span class="stat-label">counties modeled</span></div>
+          <div class="stat"><span class="stat-num">↓</span><span class="stat-label">query latency, large-scale search</span></div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-head">
+          <h4 class="feature-title">BuddyBet Platform</h4>
+          <span class="feature-org">Appinventiv · 2021–2025</span>
+        </div>
+        <p class="feature-desc">End-to-end platform engineering for a betting product live across four markets — payments, event-driven notifications, a database migration, and ongoing production support.</p>
+        <div class="tag-row">
+          <span class="tag">.NET Microservices</span><span class="tag">Azure Functions</span><span class="tag">Azure DevOps</span>
+          <span class="tag">AWS SQS</span><span class="tag">SQL Server → IRIS</span><span class="tag">Firebase</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-num">4</span><span class="stat-label">markets: US, Australia, NZ, Malta</span></div>
+          <div class="stat"><span class="stat-num">3</span><span class="stat-label">payment vendors integrated</span></div>
+          <div class="stat"><span class="stat-num">1</span><span class="stat-label">DB migration led: SQL Server → IRIS</span></div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-head">
+          <h4 class="feature-title">EmaarOne Resident App</h4>
+          <span class="feature-org">Appinventiv · 2021–2025</span>
+        </div>
+        <p class="feature-desc">Customer-facing app used by all Emaar residents, including Burj Khalifa. Led a 4-person team end-to-end — translating product requirements into technical specs, driving team collaboration, and implementing the resulting features and performance fixes.</p>
+        <div class="tag-row">
+          <span class="tag">.NET</span><span class="tag">SQL</span><span class="tag">Stored Procedures</span><span class="tag">Salesforce</span><span class="tag">Oracle</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-num">4</span><span class="stat-label">engineers led</span></div>
+          <div class="stat"><span class="stat-num">50k</span><span class="stat-label">records migrated, Oracle → Salesforce</span></div>
+          <div class="stat"><span class="stat-num">↓</span><span class="stat-label">NOC issue resolution time</span></div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-head">
+          <h4 class="feature-title">Internal Auditing Tool</h4>
+          <span class="feature-org">Appinventiv · 2021–2025</span>
+        </div>
+        <p class="feature-desc">Internal tool built to read and audit files automatically, replacing a manual review process and giving the team a much faster, more reliable auditing workflow.</p>
+        <div class="tag-row">
+          <span class="tag">.NET Core</span><span class="tag">MVC</span><span class="tag">Python</span><span class="tag">SQL</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-num">↑</span><span class="stat-label">team auditing performance</span></div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-head">
+          <h4 class="feature-title">RuleBook API</h4>
+          <span class="feature-org">Fareportal India · 2019–2021</span>
+        </div>
+        <p class="feature-desc">Consolidated fragmented call-center agent data behind a single API, replacing scattered lookups with one fast, reliable data source for booking agents.</p>
+        <div class="tag-row">
+          <span class="tag">.NET 5</span><span class="tag">C#</span><span class="tag">SQL Server</span><span class="tag">REST APIs</span><span class="tag">Swagger</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-num">~10x</span><span class="stat-label">faster response times</span></div>
+          <div class="stat"><span class="stat-num">1</span><span class="stat-label">unified API replacing scattered lookups</span></div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-head">
+          <h4 class="feature-title">Airline Partner Integrations</h4>
+          <span class="feature-org">Fareportal India · 2019–2021</span>
+        </div>
+        <p class="feature-desc">Built integration APIs powering OneTerminal booking, cancellation, and modification workflows against airline and GDS partners.</p>
+        <div class="tag-row">
+          <span class="tag">REST APIs</span><span class="tag">GDS</span><span class="tag">JWT Auth</span><span class="tag">Swagger</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-num">3</span><span class="stat-label">airline partners: Lufthansa, British Airways, NKAirlines</span></div>
+          <div class="stat"><span class="stat-num">80%+</span><span class="stat-label">unit test coverage (MSTest/xUnit)</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="subhead reveal">Client Collaborations</div>
     <div class="proj-grid reveal">
       <div class="proj-card">
         <span class="proj-tag">CLIENT COLLABORATION</span>
         <h4>Neuverra.com <span class="proj-loc">Bangalore</span></h4>
-        <p>Assisted the Neuverra.com team with client project work, contributing full-stack development support.</p>
+        <p>Collaborated with the team on React Native, React, and other JavaScript libraries for client builds, and supported deployments through CI/CD pipelines.</p>
       </div>
       <div class="proj-card">
         <span class="proj-tag">CLIENT COLLABORATION</span>
         <h4>IndiaNextGen Technologies <span class="proj-loc">Noida</span></h4>
-        <p>Assisted the IndiaNextGen Technologies team with client project delivery, supporting development and delivery timelines.</p>
+        <p>Contributed to a live gaming application and multiple client websites, supporting the team's development and delivery timelines.</p>
       </div>
       <div class="proj-card">
         <span class="proj-tag">CLIENT COLLABORATION</span>
